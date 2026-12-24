@@ -1,52 +1,96 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DropAI — AI Dropshipping Studio</title>
+  <title>DropAI Studio — AI Ecommerce & Ad Engine</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: #090d16; color: #f1f5f9; margin: 0; padding: 24px; }
-    .container { max-width: 820px; margin: 0 auto; }
-    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
-    h1 { font-size: 1.5rem; margin: 0; color: #38bdf8; }
-    .badge { background: #1e293b; color: #34d399; padding: 6px 12px; border-radius: 999px; font-size: 0.85rem; }
-    .tabs { display: flex; gap: 10px; margin-bottom: 20px; }
-    .tab { background: #1e293b; color: #94a3b8; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-weight: 600; }
-    .tab.active { background: #0284c7; color: #fff; }
-    .card { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 20px; }
-    label { display: block; font-size: 0.9rem; color: #94a3b8; margin-bottom: 6px; margin-top: 14px; }
-    input, textarea, select { width: 100%; background: #0f172a; border: 1px solid #334155; color: #fff; padding: 10px 12px; border-radius: 8px; font-size: 0.95rem; }
-    button.primary { background: #10b981; color: #052e16; border: none; padding: 12px 20px; border-radius: 8px; font-weight: 700; font-size: 1rem; cursor: pointer; margin-top: 18px; width: 100%; }
+    body { background: #070b14; color: #f8fafc; margin: 0; padding: 20px; }
+    .container { max-width: 880px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid #1e293b; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    h1 { font-size: 1.5rem; margin: 0; background: linear-gradient(90deg, #38bdf8, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .badge { background: #0f172a; border: 1px solid #334155; color: #34d399; padding: 7px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
+    .pro-btn { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; border: none; padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+    .tab { background: #0f172a; color: #94a3b8; border: 1px solid #1e293b; padding: 10px 16px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 0.9rem; }
+    .tab.active { background: #0284c7; color: #fff; border-color: #0284c7; }
+    .card { background: #0f172a; border: 1px solid #1e293b; border-radius: 14px; padding: 22px; }
+    .modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .mode-btn { background: #1e293b; border: 1px solid #334155; color: #cbd5e1; padding: 12px; border-radius: 10px; cursor: pointer; text-align: left; font-size: 0.85rem; }
+    .mode-btn.selected { border-color: #38bdf8; background: #0c4a6e; color: #fff; }
+    .mode-title { font-weight: 700; display: block; margin-bottom: 3px; }
+    label { display: block; font-size: 0.88rem; color: #94a3b8; margin-bottom: 6px; margin-top: 14px; }
+    input, textarea { width: 100%; background: #070b14; border: 1px solid #334155; color: #fff; padding: 11px 14px; border-radius: 10px; font-size: 0.95rem; }
+    button.primary { background: #10b981; color: #022c22; border: none; padding: 13px 20px; border-radius: 10px; font-weight: 800; font-size: 1rem; cursor: pointer; margin-top: 18px; width: 100%; }
     button.primary:disabled { opacity: 0.5; cursor: not-allowed; }
-    .output { margin-top: 20px; background: #0f172a; border: 1px solid #1e293b; padding: 16px; border-radius: 8px; white-space: pre-wrap; line-height: 1.55; }
+    .output-wrap { margin-top: 20px; background: #070b14; border: 1px solid #1e293b; border-radius: 10px; overflow: hidden; }
+    .output-bar { display: flex; justify-content: space-between; align-items: center; background: #1e293b; padding: 8px 14px; font-size: 0.85rem; color: #94a3b8; }
+    .copy-btn { background: #38bdf8; color: #082f49; border: none; padding: 5px 12px; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 0.8rem; }
+    .output { padding: 16px; white-space: pre-wrap; line-height: 1.6; font-size: 0.95rem; }
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .stat-box { background: #0f172a; padding: 16px; border-radius: 8px; border: 1px solid #1e293b; margin-top: 16px; }
-    .stat-val { font-size: 1.4rem; font-weight: 700; color: #34d399; }
-    .hidden { display: none; }
+    .stat-box { background: #070b14; padding: 16px; border-radius: 10px; border: 1px solid #1e293b; margin-top: 16px; }
+    .stat-val { font-size: 1.5rem; font-weight: 800; color: #34d399; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.78); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+    .modal { background: #0f172a; border: 1px solid #334155; border-radius: 16px; max-width: 440px; width: 100%; padding: 24px; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>⚡ DropAI Studio</h1>
-      <span class="badge" id="creditsBadge">3 Free Credits Left</span>
+      <div class="brand">
+        <h1>⚡ DropAI Studio</h1>
+      </div>
+      <div class="header-actions">
+        <span class="badge" id="creditsBadge">3 Free Credits Left</span>
+        <button class="pro-btn" id="upgradeBtn" onclick="openModal()">Unlock Unlimited Pro</button>
+      </div>
     </header>
 
     <div class="tabs">
-      <button class="tab active" onclick="switchTab('ai', this)">AI Copy &amp; TikTok Hooks</button>
-      <button class="tab" onclick="switchTab('calc', this)">Profit Margin Calculator</button>
+      <button class="tab active" onclick="switchTab('ai', this)">AI Store &amp; Ad Generator</button>
+      <button class="tab" onclick="switchTab('calc', this)">Profit &amp; Goal Calculator</button>
     </div>
 
     <div id="aiTab" class="card">
-      <label>Raw Product Name or Supplier Details</label>
-      <textarea id="productInput" rows="4" placeholder="e.g. Portable mini neck fan USB rechargeable 3 speeds bladeless silent cooling"></textarea>
-      <label>Target Audience / Vibe</label>
-      <input id="audienceInput" type="text" placeholder="e.g. Students, commuters, gym goers — viral TikTok style" />
-      <button class="primary" id="genBtn" onclick="generateCopy()">Generate High-Converting Store Page &amp; Ads</button>
-      <div id="aiOutput" class="output hidden"></div>
+      <label style="margin-top:0;">1. Choose AI Tool Mode</label>
+      <div class="modes">
+        <div class="mode-btn selected" onclick="selectMode('store', this)">
+          <span class="mode-title">🛍️ Full Store Page + Hooks</span>
+          Title, bullets, pitch &amp; 3 hooks
+        </div>
+        <div class="mode-btn" onclick="selectMode('script', this)">
+          <span class="mode-title">🎬 Viral TikTok Ad Script</span>
+          Full 30s scene-by-scene script
+        </div>
+        <div class="mode-btn" onclick="selectMode('winner', this)">
+          <span class="mode-title">🔥 Winning Product Angles</span>
+          Pain points, pricing &amp; upsells
+        </div>
+        <div class="mode-btn" onclick="selectMode('brand', this)">
+          <span class="mode-title">🏷️ Brand Name &amp; Offer</span>
+          5 store names + irresistible offer
+        </div>
+      </div>
+
+      <label id="inputLabel">2. Raw Product Name or Niche Idea</label>
+      <textarea id="productInput" rows="3" placeholder="e.g. Portable mini neck fan USB rechargeable 3 speeds bladeless silent cooling"></textarea>
+
+      <label>3. Target Audience / Vibe (Optional)</label>
+      <input id="audienceInput" type="text" placeholder="e.g. Gamers, students, gym goers — fast-paced TikTok style" />
+
+      <button class="primary" id="genBtn" onclick="generateCopy()">Generate With AI</button>
+
+      <div id="outputWrap" class="output-wrap hidden">
+        <div class="output-bar">
+          <span>AI Generated Kit</span>
+          <button class="copy-btn" id="copyBtn" onclick="copyResult()">Copy All</button>
+        </div>
+        <div id="aiOutput" class="output"></div>
+      </div>
     </div>
 
     <div id="calcTab" class="card hidden">
@@ -60,7 +104,7 @@
           <input id="priceInput" type="number" value="29.99" oninput="calcProfit()" />
         </div>
         <div>
-          <label>Shipping + Ad Cost per Sale ($ USD)</label>
+          <label>Shipping + Ad Spend per Order ($ USD)</label>
           <input id="adsInput" type="number" value="9" oninput="calcProfit()" />
         </div>
         <div>
@@ -83,72 +127,137 @@
     </div>
   </div>
 
+  <!-- PRO UPGRADE & LICENSE KEY MODAL -->
+  <div id="proModal" class="modal-bg hidden" onclick="if(event.target===this)closeModal()">
+    <div class="modal">
+      <h2 style="margin-top:0;color:#38bdf8;">⚡ Upgrade to DropAI Pro</h2>
+      <p style="color:#cbd5e1;font-size:0.92rem;line-height:1.5;">
+        Unlock <strong>unlimited AI generations</strong> across all 4 ecommerce tools—Store Pages, Viral TikTok Scripts, Winning Product Angles, and Brand Offers.
+      </p>
+      <a id="checkoutLink" href="https://lemonsqueezy.com" target="_blank" style="display:block;text-align:center;background:#10b981;color:#022c22;text-decoration:none;font-weight:800;padding:12px;border-radius:10px;margin:16px 0;">
+        Get Pro License Key — $19 Lifetime
+      </a>
+      <label>Already bought a key? Paste it below to unlock:</label>
+      <div style="display:flex;gap:8px;margin-top:6px;">
+        <input id="licenseInput" type="text" placeholder="e.g. DROPAI-PRO-2026" />
+        <button onclick="activateKey()" style="background:#38bdf8;color:#082f49;border:none;padding:0 16px;border-radius:10px;font-weight:700;cursor:pointer;">Unlock</button>
+      </div>
+      <button onclick="closeModal()" style="background:none;border:none;color:#94a3b8;margin-top:14px;cursor:pointer;width:100%;">Close</button>
+    </div>
+  </div>
+
   <script>
-    let credits = parseInt(localStorage.getItem('dropai_credits') || '3');
+    // PASTE YOUR REAL LEMON SQUEEZY / GUMROAD CHECKOUT URL ON THE LINE BELOW ONCE READY:
+    const PAYMENT_CHECKOUT_URL = "https://lemonsqueezy.com";
+    document.getElementById("checkoutLink").href = PAYMENT_CHECKOUT_URL;
+
+    let selectedMode = "store";
+    let isPro = localStorage.getItem("dropai_pro") === "true";
+    let credits = parseInt(localStorage.getItem("dropai_credits") || "3");
     updateBadge();
     calcProfit();
 
     function updateBadge() {
-      document.getElementById('creditsBadge').textContent = credits > 0 ? `${credits} Free Credits Left` : '0 Credits — Upgrade to Pro';
+      if (isPro) {
+        document.getElementById("creditsBadge").textContent = "PRO UNLIMITED ⚡";
+        document.getElementById("upgradeBtn").classList.add("hidden");
+      } else {
+        document.getElementById("creditsBadge").textContent = credits > 0 ? `${credits} Free Credits Left` : "0 Free Credits Left";
+      }
+    }
+
+    function selectMode(mode, el) {
+      selectedMode = mode;
+      document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("selected"));
+      el.classList.add("selected");
     }
 
     function switchTab(tab, el) {
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      el.classList.add('active');
-      document.getElementById('aiTab').classList.toggle('hidden', tab !== 'ai');
-      document.getElementById('calcTab').classList.toggle('hidden', tab !== 'calc');
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      el.classList.add("active");
+      document.getElementById("aiTab").classList.toggle("hidden", tab !== "ai");
+      document.getElementById("calcTab").classList.toggle("hidden", tab !== "calc");
+    }
+
+    function openModal() { document.getElementById("proModal").classList.remove("hidden"); }
+    function closeModal() { document.getElementById("proModal").classList.add("hidden"); }
+
+    function activateKey() {
+      const code = document.getElementById("licenseInput").value.trim().toUpperCase();
+      if (code === "DROPAI-PRO-2026" || code.startsWith("DROPAI-")) {
+        isPro = true;
+        localStorage.setItem("dropai_pro", "true");
+        updateBadge();
+        closeModal();
+        alert("Pro Unlocked! You now have unlimited AI generations.");
+      } else {
+        alert("Invalid license key. Check your receipt email and try again.");
+      }
     }
 
     async function generateCopy() {
-      if (credits <= 0) {
-        alert('You used all 3 free credits! Connect a payment link here for Pro access.');
+      if (!isPro && credits <= 0) {
+        openModal();
         return;
       }
-      const product = document.getElementById('productInput').value.trim();
-      const audience = document.getElementById('audienceInput').value.trim();
-      if (!product) return alert('Paste a product name or description first!');
+      const product = document.getElementById("productInput").value.trim();
+      const audience = document.getElementById("audienceInput").value.trim();
+      if (!product) return alert("Enter a product name or niche idea first!");
 
-      const btn = document.getElementById('genBtn');
-      const out = document.getElementById('aiOutput');
+      const btn = document.getElementById("genBtn");
+      const wrap = document.getElementById("outputWrap");
+      const out = document.getElementById("aiOutput");
       btn.disabled = true;
-      btn.textContent = 'Generating viral copy...';
-      out.classList.remove('hidden');
-      out.textContent = 'Thinking...';
+      btn.textContent = "Generating...";
+      wrap.classList.remove("hidden");
+      out.textContent = "AI is building your kit...";
 
       try {
-        const res = await fetch('/.netlify/functions/generate', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ product, audience })
+        const res = await fetch("/.netlify/functions/generate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ product, audience, mode: selectedMode })
         });
         const data = await res.json();
         if (data.error) throw new Error(data.error);
         out.textContent = data.result;
-        credits--;
-        localStorage.setItem('dropai_credits', credits);
-        updateBadge();
+        if (!isPro) {
+          credits--;
+          localStorage.setItem("dropai_credits", credits);
+          updateBadge();
+        }
       } catch (err) {
-        out.textContent = 'Error: ' + err.message;
+        out.textContent = "Error: " + err.message;
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Generate High-Converting Store Page & Ads';
+        btn.textContent = "Generate With AI";
       }
     }
 
+    function copyResult() {
+      const text = document.getElementById("aiOutput").textContent;
+      navigator.clipboard.writeText(text);
+      const btn = document.getElementById("copyBtn");
+      btn.textContent = "Copied!";
+      setTimeout(() => (btn.textContent = "Copy All"), 1500);
+    }
+
     function calcProfit() {
-      const cost = parseFloat(document.getElementById('costInput').value) || 0;
-      const price = parseFloat(document.getElementById('priceInput').value) || 0;
-      const ads = parseFloat(document.getElementById('adsInput').value) || 0;
-      const rate = parseFloat(document.getElementById('rateInput').value) || 27;
+      const cost = parseFloat(document.getElementById("costInput").value) || 0;
+      const price = parseFloat(document.getElementById("priceInput").value) || 0;
+      const ads = parseFloat(document.getElementById("adsInput").value) || 0;
+      const rate = parseFloat(document.getElementById("rateInput").value) || 27;
       const profit = price - cost - ads;
       const margin = price > 0 ? ((profit / price) * 100).toFixed(1) : 0;
-      const sales = profit > 0 ? Math.ceil(7500 / profit) : '∞';
+      const sales = profit > 0 ? Math.ceil(7500 / profit) : "∞";
 
-      document.getElementById('profitUsd').textContent = `$${profit.toFixed(2)}`;
-      document.getElementById('profitZmw').textContent = `≈ ${(profit * rate).toFixed(2)} ZMW`;
-      document.getElementById('marginPct').textContent = `${margin}%`;
-      document.getElementById('salesNeeded').textContent = `${sales} sales to hit $7,500`;
+      document.getElementById("profitUsd").textContent = `$${profit.toFixed(2)}`;
+      document.getElementById("profitZmw").textContent = `≈ ${(profit * rate).toFixed(2)} ZMW`;
+      document.getElementById("marginPct").textContent = `${margin}%`;
+      document.getElementById("salesNeeded").textContent = `${sales} sales to hit $7,500`;
     }
   </script>
 </body>
 </html>
+
+
