@@ -311,5 +311,42 @@ $("proModal").onclick = e => { if (e.target === $("proModal")) $("proModal").clo
 updateBadge();
 calcProfit();
 </script>
+<script>
+(() => {
+  const make = (text, action) => {
+    const b = document.createElement("button");
+    b.textContent = text;
+    b.onclick = action;
+    return b;
+  };
+
+  const example = make("Try an example", () => {
+    $("productInput").value = "Neck fan, no blades, USB rechargeable, 3 speeds";
+    $("audienceInput").value = "Students";
+  });
+  const last = make("Open last kit", () => {
+    const saved = store.get("dropai_last");
+    if (saved) render(saved); else toast("No saved kit yet");
+  });
+  example.style.margin = last.style.margin = "10px 8px 0 0";
+  $("genBtn").after(example, last);
+
+  const download = make("Download", () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([lastResult], { type: "text/plain" }));
+    a.download = "product-kit.txt";
+    a.click();
+  });
+  download.classList.add("hidden");
+  download.style.marginLeft = "auto";
+  $("copyBtn").before(download);
+
+  new MutationObserver(() => {
+    const ready = !$("copyBtn").classList.contains("hidden");
+    download.classList.toggle("hidden", !ready);
+    if (ready) store.set("dropai_last", lastResult);
+  }).observe($("copyBtn"), { attributes: true });
+})();
+</script>
 </body>
 </html>
