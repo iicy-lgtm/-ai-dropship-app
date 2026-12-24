@@ -348,5 +348,104 @@ calcProfit();
   }).observe($("copyBtn"), { attributes: true });
 })();
 </script>
+<style>
+h1{font-size:clamp(26px,3.5vw,34px)}
+.big{font-variant-numeric:normal}
+select{display:block;width:100%;margin-top:6px;padding:10px 12px;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+</style>
+<script>
+(() => {
+  const codes = ["USD","ZMW","ZAR","NGN","KES","GHS","TZS","UGX","BWP","MWK","GBP","EUR","CAD","AUD","INR"];
+  const names = new Intl.DisplayNames(["en"], { type: "currency" });
+  const options = codes.map(c => `<option value="${c}">${names.of(c)} (${c})</option>`).join("");
+  let rates = { USD: 1 };
+  try { rates = JSON.parse(store.get("dropai_rates")) || rates; } catch {}
+
+  const box = document.createElement("dialog");
+  box.innerHTML = `
+    <div data-step><h2>Welcome to DropAI Studio</h2>
+      <label>Money you use<select id="myCur">${options}</select></label>
+      <label>Money you're saving for<select id="goalCur">${options}</select></label>
+      <label>Your savings goal<input id="goalAmt" type="number" min="1"></label></div>
+    <div data-step><h2>1. Make your product kit</h2><p>Pick a tool: store page, TikTok script, product angles, or brand and offer. Type your product with true details, then press Generate with AI. You get 3 free tries.</p></div>
+    <div data-step><h2>2. Check and copy</h2><p>AI can make mistakes. Delete anything that isn't true about your product, then press Copy.</p></div>
+    <div data-step><h2>3. Check your profit</h2><p>Open the calculator. Enter costs and price in US dollars. It shows your profit and how many sales reach your goal.</p></div>
+    <button class="primary" id="nextBtn" style="width:100%;margin-top:18px"></button>`;
+  document.body.append(box);
+  const steps = box.querySelectorAll("[data-step]");
+  let step = 0;
+
+  function show() {
+    steps.forEach((s, i) => s.classList.toggle("hidden", i !== step));
+    $("nextBtn").textContent = step === steps.length - 1 ? "Start using the app" : "Next";
+  }
+  function open() {
+    step = 0;
+    $("myCur").value = store.get("dropai_mycur") || "USD";
+    $("goalCur").value = store.get("dropai_goalcur") || "USD";
+    $("goalAmt").value = store.get("dropai_goal") || 7500;
+    show();
+    box.showModal();
+  }
+  $("nextBtn").onclick = () => {
+    if (step === 0) {
+      store.set("dropai_mycur", $("myCur").value);
+      store.set("dropai_goalcur", $("goalCur").value);
+      store.set("dropai_goal", $("goalAmt").value > 0 ? $("goalAmt").value : 7500);
+    }
+    if (step < steps.length - 1) { step++; return show(); }
+    store.set("dropai_setup", "done");
+    box.close();
+    calcProfit();
+  };
+  box.oncancel = e => e.preventDefault();
+
+  calcProfit = () => {
+    const num = id => parseFloat($(id).value) || 0;
+    const mine = store.get("dropai_mycur") || "USD";
+    const cur = store.get("dropai_goalcur") || "USD";
+    const goal = parseFloat(store.get("dropai_goal")) || 7500;
+    const money = (n, c) => new Intl.NumberFormat("en", { style: "currency", currency: c }).format(n);
+    const price = num("priceInput");
+    const profit = price - num("costInput") - num("adsInput");
+    const sold = Math.max(0, Math.floor(num("soldInput")));
+    const goalUsd = rates[cur] ? goal / rates[cur] : null;
+    const earned = Math.max(0, sold * profit);
+    const ready = goalUsd !== null && profit > 0;
+    const left = ready ? Math.max(0, Math.ceil((goalUsd - earned) / profit)) : null;
+
+    $("profitUsd").textContent = money(profit, "USD");
+    $("profitUsd").style.color = profit > 0 ? "" : "#ff9b9b";
+    $("profitZmw").textContent = mine !== "USD" && rates[mine] ? "≈ " + money(profit * rates[mine], mine) : "";
+    $("marginPct").textContent = (price > 0 ? (profit / price * 100).toFixed(1) : "0.0") + "%";
+    $("salesLeft").textContent = left ?? "–";
+    $("perDay").textContent = left === null ? "–" : Math.ceil(left / 30);
+    $("salesNeeded").textContent = ready ? `${Math.ceil(goalUsd / profit)} sales to hit ${money(goal, cur)}`
+      : profit > 0 ? "Exchange rate not loaded. Refresh the page." : "Raise your price or cut costs";
+    $("fill").style.width = goalUsd ? Math.min(100, earned / goalUsd * 100) + "%" : "0%";
+    $("progressText").textContent = goalUsd ? `${money(earned * rates[cur], cur)} of ${money(goal, cur)}` : "";
+  };
+
+  $("rateInput").parentElement.classList.add("hidden");
+  const settings = document.createElement("button");
+  settings.textContent = "Setup and help";
+  settings.onclick = open;
+  document.querySelector(".actions").prepend(settings);
+
+  const footer = document.createElement("footer");
+  footer.style.cssText = "margin-top:40px;font-size:13px;color:var(--mute)";
+  footer.innerHTML = 'AI can make mistakes. Profit figures are estimates. <a style="color:inherit" href="https://www.exchangerate-api.com">Rates By Exchange Rate API</a>';
+  document.querySelector(".wrap").append(footer);
+
+  calcProfit();
+  fetch("https://open.er-api.com/v6/latest/USD").then(r => r.json()).then(d => {
+    if (!d.rates) return;
+    rates = d.rates;
+    store.set("dropai_rates", JSON.stringify(rates));
+    calcProfit();
+  }).catch(() => {});
+  if (!store.get("dropai_setup")) open();
+})();
+</script>
 </body>
 </html>
