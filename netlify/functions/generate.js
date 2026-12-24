@@ -40,9 +40,9 @@ Provide:
     };
 
     const prompt = prompts[mode] || prompts.store;
-    const host = "googleapis.com";
+    const host = "generativelanguage.googleapis.com";
     const path = "/v1beta/models/gemini-2.5-flash:generateContent";
-    const url = `https://${host}${path}?key=${apiKey}`;
+    const host = "generativelanguage.googleapis.com";
 
     const response = await fetch(url, {
       method: "POST",
