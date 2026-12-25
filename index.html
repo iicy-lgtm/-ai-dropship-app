@@ -4,51 +4,49 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DropAI Studio — AI Ecommerce & Ad Engine</title>
-  <style>
+ <style>
 *{box-sizing:border-box;font-family:Inter,"Segoe UI",system-ui,sans-serif}
 :root{color-scheme:dark}
-body{margin:0;padding:0 20px 60px;min-height:100vh;color:#f4f5f7;line-height:1.5;background:radial-gradient(900px 420px at 50% -150px,#22245a,transparent),#090a0e}
-.container{max-width:920px;margin:auto}
-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:18px 0;border-bottom:1px solid #232631}
-h1{font-size:1.15rem;margin:0;letter-spacing:-.02em}
-.header-actions{display:flex;gap:10px;align-items:center}
-.badge{font-size:.8rem;font-weight:600;color:#b9bdca;border:1px solid #2b2f3b;border-radius:99px;padding:6px 12px}
-button{cursor:pointer;transition:.15s}
-button:hover{filter:brightness(1.15)}
-.pro-btn,button.primary,.copy-btn{background:#5b55e8!important;color:#fff!important;border:0;border-radius:9px;font-weight:600}
-.pro-btn{padding:9px 14px}
-.copy-btn{padding:6px 12px;font-size:.8rem}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
-.tabs::before{content:"Turn a product idea into a launch kit";width:100%;font-size:clamp(1.6rem,4vw,2.3rem);font-weight:700;letter-spacing:-.03em;line-height:1.2;margin:36px 0 20px}
-.tab{background:none;border:1px solid transparent;color:#9298a8;padding:9px 14px;border-radius:9px;font-weight:600}
-.tab.active{background:#1a1d26;border-color:#2e3240;color:#fff}
-.card{background:#11131a;border:1px solid #232631;border-radius:16px;padding:24px;box-shadow:0 24px 50px -30px #000}
-.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.mode-btn{background:#161922;border:1px solid #272b37;border-radius:11px;padding:14px;color:#9298a8;font-size:.85rem;cursor:pointer}
-.mode-btn:hover{border-color:#474d61}
-.mode-btn.selected{border-color:#8b8cff;background:#1c1d3a}
-.mode-title{display:block;color:#fff;font-weight:600;margin-bottom:3px}
-label{display:block;color:#9298a8;font-size:.85rem;margin:16px 0 6px}
-input,textarea{width:100%;background:#090a0e;border:1px solid #2b2f3b;border-radius:9px;color:#fff;padding:11px 13px;font-size:.95rem}
-input:focus,textarea:focus{outline:0;border-color:#8b8cff;box-shadow:0 0 0 3px #8b8cff33}
-button.primary{width:100%;margin-top:18px;padding:13px;font-size:1rem}
+body{margin:0;padding:0 24px 60px 264px;background:#1b1b1d;color:#ededee;line-height:1.5}
+.container{max-width:760px;margin:auto}
+header{position:fixed;left:0;top:0;bottom:0;width:240px;display:flex;flex-direction:column;padding:20px 12px;background:#222224;border-right:1px solid #353538}
+h1{font-size:1.25rem;margin:0 8px}
+.header-actions{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+.badge{text-align:center;font-size:.8rem;color:#b5b5ba;border-top:1px solid #353538;padding-top:12px}
+.tabs{position:fixed;left:12px;top:72px;width:216px;display:flex;flex-direction:column;gap:4px}
+button{cursor:pointer}
+button:hover{filter:brightness(1.2)}
 button:disabled{opacity:.5}
-.output-wrap{margin-top:20px;border:1px solid #272b37;border-radius:11px;overflow:hidden;background:#090a0e}
-.output-bar{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;background:#161922;color:#9298a8;font-size:.85rem}
+.tab{text-align:left;background:transparent;border:0;border-radius:8px;padding:10px 12px;color:#c6c6ca;font-size:.92rem}
+.tab.active{background:#333337;color:#fff}
+.card{padding-top:56px}
+#aiTab::before,#calcTab::before{display:block;text-align:center;font-size:clamp(1.6rem,4vw,2.2rem);margin-bottom:32px}
+#aiTab::before{content:"What are we selling today?"}
+#calcTab::before{content:"Will it make money?"}
+label{display:block;color:#a3a3a9;font-size:.85rem;margin:18px 0 6px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mode-btn{border:1px solid #3a3a3e;border-radius:12px;padding:13px;font-size:.83rem;color:#a3a3a9;cursor:pointer}
+.mode-btn.selected{background:#2c2c30;border-color:#8b8cff}
+.mode-title{display:block;color:#fff;font-weight:600}
+input,textarea{width:100%;background:#28282b;border:1px solid #3a3a3e;border-radius:14px;color:#fff;padding:13px 15px;font-size:.95rem}
+input:focus,textarea:focus{outline:0;border-color:#8b8cff}
+.pro-btn,button.primary,.copy-btn,.modal button[onclick="activateKey()"]{background:#5b55e8!important;color:#fff!important;border:0;border-radius:10px;font-weight:600}
+.pro-btn{padding:10px}
+.copy-btn{padding:6px 12px}
+button.primary{width:100%;margin-top:18px;padding:13px;font-size:1rem}
+.output-wrap{margin-top:24px;border:1px solid #3a3a3e;border-radius:14px;overflow:hidden}
+.output-bar{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;background:#28282b;color:#a3a3a9}
 .output{padding:18px;white-space:pre-wrap;overflow-wrap:anywhere}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.stat-box{background:#090a0e;border:1px solid #272b37;border-radius:11px;padding:18px;margin-top:18px}
+.stat-box{background:#28282b;border-radius:14px;padding:18px;margin-top:18px}
 .stat-val{font-size:2rem;font-weight:700;color:#5fe0ad}
-.modal-bg{position:fixed;inset:0;z-index:50;background:#000c;display:flex;padding:16px;overflow-y:auto}
-.modal{margin:auto;width:100%;max-width:480px;background:#11131a;border:1px solid #2e3240;border-radius:16px;padding:24px}
-.modal h2{color:#fff!important}
-.modal button[onclick="activateKey()"]{background:#5b55e8!important;color:#fff!important}
-.pay-box{background:#161922;border:1px solid #2e3240;border-radius:12px;padding:14px;margin:14px 0}
-.pay-box div{color:#d5d8e1!important}
-.pay-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;background:#090a0e;border-radius:9px;padding:11px;margin:8px 0}
+.modal-bg{position:fixed;inset:0;z-index:50;background:#000b;display:flex;padding:16px;overflow-y:auto}
+.modal{margin:auto;width:100%;max-width:480px;background:#222224;border:1px solid #3a3a3e;border-radius:16px;padding:24px}
+.pay-box{border:1px solid #3a3a3e;border-radius:12px;padding:14px;margin:14px 0;font-size:.9rem}
+.pay-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;background:#1b1b1d;border-radius:10px;padding:11px;margin:8px 0}
 .num-text{font-weight:700;color:#5fe0ad}
 .hidden{display:none!important}
-@media(max-width:600px){.modes,.grid{grid-template-columns:1fr}.card{padding:16px}}
+@media(max-width:760px){body{padding:0 14px 40px}header,.tabs{position:static;width:auto}header{margin:0 -14px 12px}.header-actions{margin-top:12px}.tabs{flex-direction:row}.card{padding-top:24px}.modes,.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
