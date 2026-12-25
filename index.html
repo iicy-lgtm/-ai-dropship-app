@@ -93,7 +93,7 @@ button.primary{width:100%;margin-top:18px;padding:13px;font-size:1rem}
 @media(max-width:760px){body{padding:0 14px 40px}header,.tabs{position:static;width:auto}header{margin:0 -14px 12px}.header-actions{margin-top:12px}.tabs{flex-direction:row}.card{padding-top:24px}.modes,.grid{grid-template-columns:1fr}}
 </style>
 </head>
-<body>
+  <body>
   <div class="container">
     <header>
       <h1>⚡ DropAI Studio</h1>
@@ -385,5 +385,30 @@ button.primary{width:100%;margin-top:18px;padding:13px;font-size:1rem}
       document.getElementById("salesNeeded").textContent = `${sales} sales to hit $7,500`;
     }
   </script>
-</body>
+<script>
+(() => {
+  const plans = [["Weekly", 9, "week"], ["Monthly", 29, "month"], ["Yearly", 348, "year"]];
+  const modal = document.querySelector("#proModal .modal");
+  const box = modal.querySelector(".pay-box");
+  modal.querySelector("p").style.display = "none";
+  const row = document.createElement("div");
+  row.style.cssText = "display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0";
+  box.before(row);
+
+  const buttons = plans.map(([name, price, per]) => {
+    const b = document.createElement("button");
+    b.style.cssText = "border:0;border-radius:10px;padding:12px 4px";
+    b.innerHTML = `${name}<br><b style="font-size:22px">$${price}</b><br><small>per ${per}</small>`;
+    b.onclick = () => {
+      buttons.forEach(x => { x.style.opacity = x === b ? "1" : ".5"; });
+      box.children[0].textContent = `${name} plan: $${price}`;
+      box.children[1].innerHTML = `• Outside Zambia: send <strong>$${price} USD</strong> with <strong>Remitly</strong> or <strong>WorldRemit</strong> to the number below.<br>• In Zambia: send the kwacha equal of <strong>$${price}</strong> by <strong>Airtel Money</strong> or <strong>MTN MoMo</strong>.<br>• In your message, say you paid for the <strong>${name}</strong> plan.`;
+    };
+    row.append(b);
+    return b;
+  });
+  buttons[1].click();
+})();
+</script>
+  </body>
 </html>
