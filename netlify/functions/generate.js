@@ -17,6 +17,7 @@ exports.handler = async function (event) {
     const target = String(audience || "General online shoppers").slice(0, 2000);
 
     const tasks = {
+       ask: "a helpful answer to the request typed as the Product (it is a question or task, not a product name)",
       store: "a product title, 4 benefit bullets with emojis, a 2-sentence description and 3 TikTok hooks",
       script: "a 30-second TikTok ad script: hook, problem, demo, call to action and on-screen captions",
       winner: "3 pain points, pricing and bundle ideas, 3 ad angles, and the biggest objection with a fix",
