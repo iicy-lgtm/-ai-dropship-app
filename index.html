@@ -618,5 +618,24 @@ aside #badge,aside #proBtn{display:none!important}
   links.append(example, sample);
 })();
 </script>
+<script>
+(() => {
+  const input = document.getElementById("product");
+  const modes = document.getElementById("modes");
+  const ask = document.createElement("button");
+  ask.textContent = "Ask anything";
+  modes.prepend(ask);
+
+  modes.addEventListener("click", e => {
+    if (e.target.tagName !== "BUTTON") return;
+    const on = e.target === ask;
+    if (on) { mode = "ask"; pick("modes", ask); }
+    input.placeholder = on ? "Ask for anything, e.g. give me ideas to advertise my app" : "Product name";
+    input.maxLength = on ? 500 : 140;
+    ["facts", "audience"].forEach(id => document.getElementById(id).classList.toggle("hide", on));
+    if (on) document.getElementById("facts").value = "";
+  });
+})();
+</script>
 </body>
 </html>
