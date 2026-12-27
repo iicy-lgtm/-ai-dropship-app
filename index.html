@@ -457,5 +457,34 @@ No blades. USB rechargeable. 3 speeds.
   }, true);
 })();
 </script>
+<style>
+#land .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));max-width:1150px;margin:auto}
+#land .cards h3{font:500 2.4rem Georgia,serif;grid-column:1/-1;text-align:center;margin:0 0 16px}
+#land .cards div{gap:10px}
+#land .cards h2{font:600 1.6rem "Segoe UI",sans-serif}
+#land .cards .price{font-size:2.3rem;font-weight:700}
+#land .cards small{color:#a3a3a9;text-align:center}
+#land .cards ul{color:#b5b5ba;line-height:1.8}
+</style>
+<script>
+(() => {
+  const cards = document.querySelector("#land .cards");
+  if (!cards) return;
+  const icon = n => `<svg width="56" height="56" viewBox="0 0 56 56" fill="#fff">${[0, 1, 2].map(i =>
+    `<rect x="${6 + i * 17}" y="${36 - i * 13}" width="11" height="${14 + i * 13}" rx="4" opacity="${i < n ? 1 : .2}"/>`).join("")}</svg>`;
+  const card = (n, name, line, price, per, go, button, note, intro, list) =>
+    `<div>${icon(n)}<h2>${name}</h2><span>${line}</span><span><span class="price">${price}</span> ${per}</span>
+    <button class="white" data-go="${go}">${button}</button><small>${note}</small>
+    <ul>${intro}${list.map(x => `<li>${x}</li>`).join("")}</ul></div>`;
+
+  cards.innerHTML = "<h3>Plans that grow with your store</h3>" +
+    card(1, "Free", "Meet DropAI", "$0", "", "free", "Use DropAI for free", "No payment needed", "",
+      ["3 free tries", "Store pages and TikTok scripts", "Product angles and brand offers", "Profit calculator"]) +
+    card(2, "Pro", "Sell with better words", "$20", "USD / month", "0", "Get Pro plan", "Nothing renews by itself", "Everything in Free and:",
+      ["Unlimited generations", "Many languages", "Facebook ads", "WhatsApp statuses", "Product photo ideas", "Instagram captions"]) +
+    card(3, "Max and Ultra", "More tools for busy sellers", "From $100", "USD / month", "1", "Get Max or Ultra plan", "Max $100 · Ultra $200", "Everything in Pro, plus:",
+      ["Customer emails and comment replies", "7-day content plan", "5 ad headlines", "Answers to buyer doubts", "Ultra: 30-day content plan", "Ultra: 3-email sequence", "Ultra: influencer message", "Ultra: YouTube Shorts script"]);
+})();
+</script>
 </body>
 </html>
