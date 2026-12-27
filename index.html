@@ -245,5 +245,17 @@ if (get("dropai_key")) { pro = get("dropai_pro") === "true"; badge(); unlock(get
 if (!get("dropai_seen")) { put("dropai_seen", 1); $("help").showModal(); }
 fetch("https://open.er-api.com/v6/latest/USD").then(r => r.json()).then(d => { rates = d.rates || rates; calc(); }).catch(() => {});
 </script>
+<script>
+(() => {
+  const names = new Intl.DisplayNames(["en"], { type: "language", fallback: "none" });
+  const abc = "abcdefghijklmnopqrstuvwxyz";
+  const codes = ["bem", "loz", "fil", "haw", "yue"];
+  for (const a of abc) for (const b of abc) codes.push(a + b);
+  const list = [...new Set(codes.map(c => names.of(c)).filter(Boolean))].sort();
+  const menu = document.getElementById("lang");
+  menu.replaceChildren(...list.map(n => new Option(n, n)));
+  menu.value = "English";
+})();
+</script>
 </body>
 </html>
