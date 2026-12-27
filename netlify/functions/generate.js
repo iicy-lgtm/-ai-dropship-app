@@ -1,57 +1,40 @@
 exports.handler = async function (event) {
-  if (event.httpMethod !== "POST") {
-    return { statusCode: 405, body: "Method Not Allowed" };
-  }
+  if (event.httpMethod !== "POST") return { statusCode: 405, body: "Method Not Allowed" };
   const reply = (statusCode, data) => ({ statusCode, body: JSON.stringify(data) });
 
   try {
-    const { product, audience, mode } = JSON.parse(event.body);
-    const apiKey = process.env.GEMINI_API_KEY;
-    if (!apiKey) return reply(500, { error: "GEMINI_API_KEY is missing in Netlify" });
-    const target = audience || "General online shoppers";
+    const { product, audience, mode, check, key } = JSON.parse(event.body);
 
-    const prompts = {
-      store: `You are an expert Shopify copywriter. Create a high-converting product kit for: "${product}". Target audience: "${target}".
-Format cleanly with:
-1. CATCHY PRODUCT TITLE
-2. 4 BENEFIT BULLET POINTS (with emojis)
-3. PERSUASIVE 2-SENTENCE PRODUCT DESCRIPTION
-4. 3 VIRAL TIKTOK VIDEO HOOKS (first 3 seconds)`,
-      script: `You are a viral TikTok & Reels ad director. Write a high-converting 30-second UGC video ad script for: "${product}". Target audience: "${target}".
-Include:
-1. SCROLL-STOPPING VISUAL + SPOKEN HOOK (0-3s)
-2. PROBLEM & AGITATION SCENE (3-10s)
-3. PRODUCT DEMO & WOW MOMENT (10-22s)
-4. URGENT CALL TO ACTION (22-30s)
-5. ON-SCREEN TEXT CAPTIONS & TRENDING AUDIO VIBE`,
-      winner: `You are a 7-figure dropshipping product researcher. Analyze "${product}" for "${target}".
-Provide:
-1. TOP 3 CUSTOMER PAIN POINTS IT SOLVES
-2. RECOMMENDED SUPPLIER COST VS. SELLING PRICE & BUNDLE IDEA
-3. 3 AD TARGETING ANGLES (TikTok / Meta)
-4. BIGGEST OBJECTION & HOW TO FIX IT ON THE PRODUCT PAGE`,
-      brand: `You are an ecommerce brand strategist. Create a brand launch kit for "${product}" aimed at "${target}".
-Provide:
-1. 5 CATCHY, TRUSTWORTHY STORE NAMES
-2. 1-LINE BRAND TAGLINE
-3. IRRESISTIBLE LAUNCH OFFER (e.g. bundle, free gift, urgency)
-4. 3 SHORT BIO LINES FOR TIKTOK & INSTAGRAM`
+    if (check) {
+      const found = (process.env.LICENSE_KEYS || "").split(",")
+        .map(item => item.trim().split(":"))
+        .find(([code]) => code && code.toUpperCase() === String(key).toUpperCase());
+      const valid = !!found && Date.parse(found[1] + "T23:59:59Z") >= Date.now();
+      return reply(200, { valid, expires: valid ? found[1] : null });
+    }
+
+    if (!product || String(product).length > 600) return reply(400, { error: "Type a shorter product description" });
+    const target = String(audience || "General online shoppers").slice(0, 400);
+
+    const tasks = {
+      store: "a product title, 4 benefit bullets with emojis, a 2-sentence description and 3 TikTok hooks",
+      script: "a 30-second TikTok ad script: hook, problem, demo, call to action and on-screen captions",
+      winner: "3 pain points, pricing and bundle ideas, 3 ad angles, and the biggest objection with a fix",
+      brand: "5 store names, a tagline, a launch offer and 3 social bio lines"
     };
 
-    const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" + apiKey;
-    const response = await fetch(url, {
+    const prompt = `You are an ecommerce copywriter. Product: "${product}". Audience and style: "${target}".
+Write ${tasks[mode] || tasks.store}. Use numbered CAPITAL headings.
+Never invent numbers, battery life, sizes, materials or features that were not given. End with 5 hashtags.`;
+
+    const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" + process.env.GEMINI_API_KEY, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ contents: [{ parts: [{ text: prompts[mode] || prompts.store }] }] })
+      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
     });
-
-    const data = await response.json();
+    const data = await res.json();
     const text = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("");
-
-    if (!text) {
-      return reply(500, { error: data.error?.message || "Gemini sent no text" });
-    }
-    return reply(200, { result: text });
+    return text ? reply(200, { result: text }) : reply(500, { error: data.error?.message || "No text came back" });
   } catch (err) {
     return reply(500, { error: err.message });
   }
