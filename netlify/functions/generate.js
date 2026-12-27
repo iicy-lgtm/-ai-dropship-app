@@ -14,7 +14,7 @@ exports.handler = async function (event) {
     }
 
     if (!product || String(product).length > 600) return reply(400, { error: "Type a shorter product description" });
-    const target = String(audience || "General online shoppers").slice(0, 400);
+    const target = String(audience || "General online shoppers").slice(0, 2000);
 
     const tasks = {
       store: "a product title, 4 benefit bullets with emojis, a 2-sentence description and 3 TikTok hooks",
