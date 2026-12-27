@@ -408,5 +408,54 @@ No blades. USB rechargeable. 3 speeds.
   add(cards[3], [...all, "WhatsApp setup help", "Monthly review of 1 store page"]);
 })();
 </script>
+<style>#land .cards button{margin-top:0!important}</style>
+<script>
+(() => {
+  const boxes = document.getElementById("extras");
+  [["30-day content plan", "a 30-day post plan"], ["3-email sequence", "a 3-email sales sequence"],
+   ["Influencer message", "a message to an influencer"], ["YouTube Shorts script", "a YouTube Shorts script"]].forEach(([name, ask]) => {
+    const label = document.createElement("label");
+    label.innerHTML = `<input type="checkbox" value="${ask}" style="width:auto"> ${name}`;
+    boxes.append(label);
+  });
+  const inputs = [...boxes.querySelectorAll("input")];
+  const level = i => i < 4 ? 1 : i < 9 ? 2 : 3;
+
+  const plans = [
+    ["Free", 0, "Try DropAI", ["3 free tries", "All 4 tools", "English", "Profit calculator"]],
+    ["Pro", 20, "For new sellers", ["Unlimited generations", "Many languages", "Facebook ads", "WhatsApp statuses", "Product photo ideas", "Instagram captions"]],
+    ["Max", 100, "For busy sellers", ["Everything in Pro", "Customer email", "Comment replies", "7-day content plan", "5 ad headlines", "Answers to doubts"]],
+    ["Ultra", 200, "Everything we have", ["Everything in Max", "30-day content plan", "3-email sequence", "Influencer message", "YouTube Shorts script"]]
+  ];
+  const cards = document.querySelector("#land .cards");
+  if (cards) cards.innerHTML = plans.map(([name, price, line, list], i) =>
+    `<div><h2>${name}</h2><span>${line}</span><b style="font-size:1.8rem">$${price}${price ? " / month" : ""}</b>
+    <button class="white" data-go="${i ? i - 1 : "free"}">Choose ${name}</button>
+    <ul>${list.map(x => `<li>${x}</li>`).join("")}</ul></div>`).join("");
+
+  const row = document.getElementById("plans");
+  row.replaceChildren();
+  plans.slice(1).forEach(([name, price]) => {
+    const b = document.createElement("button");
+    b.textContent = `${name} $${price}`;
+    b.onclick = () => {
+      [...row.children].forEach(x => x.classList.toggle("on", x === b));
+      document.getElementById("how").textContent = `${name}, 1 month: send $${price} (or the same in kwacha) to the number below, and say "${name}". Outside Zambia, use Remitly or WorldRemit.`;
+    };
+    row.append(b);
+  });
+  row.children[0].click();
+
+  document.addEventListener("click", e => {
+    if (!pro || !["go", "again", "shorter"].includes(e.target.id)) return;
+    const key = localStorage.getItem("dropai_key") || "";
+    const mine = key.startsWith("DROPAI-ULTRA-") ? 3 : key.startsWith("DROPAI-MAX-") ? 2 : 1;
+    if (!inputs.some((x, i) => x.checked && level(i) > mine)) return;
+    e.stopPropagation();
+    inputs.forEach((x, i) => { if (level(i) > mine) x.checked = false; });
+    alert("That option needs a higher plan. I unticked it for you.");
+  }, true);
+})();
+</script>
 </body>
 </html>
