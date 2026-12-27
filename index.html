@@ -385,5 +385,28 @@ No blades. USB rechargeable. 3 speeds.
   }, true);
 })();
 </script>
+<script>
+(() => {
+  const tools = [["Instagram captions", "Instagram captions"], ["Customer email", "a customer email"],
+    ["Comment replies", "replies to buyer comments"], ["7-day content plan", "a 7-day post plan"],
+    ["5 ad headlines", "5 ad headlines"], ["Answers to doubts", "answers to buyer doubts"]];
+  tools.forEach(([name, ask]) => {
+    const label = document.createElement("label");
+    label.innerHTML = `<input type="checkbox" value="${ask}" style="width:auto"> ${name}`;
+    document.getElementById("extras").append(label);
+  });
+
+  const add = (card, items) => items.forEach(text => {
+    const li = document.createElement("li");
+    li.textContent = text;
+    card?.querySelector("ul").append(li);
+  });
+  const cards = document.querySelectorAll("#land .cards > div");
+  const all = tools.map(t => t[0]);
+  add(cards[1], all);
+  add(cards[2], [...all, "WhatsApp setup help", "Costs $7 less than 4 weeks"]);
+  add(cards[3], [...all, "WhatsApp setup help", "Monthly review of 1 store page"]);
+})();
+</script>
 </body>
 </html>
