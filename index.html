@@ -578,5 +578,45 @@ aside #badge,aside #proBtn{display:none!important}
   side.append(account);
 })();
 </script>
+<style>
+#more{margin-top:12px}
+#more summary{display:inline-block;list-style:none;cursor:pointer;padding:8px 16px;border:1px solid #3a3a3e;border-radius:99px;color:#ededee;font-size:.9rem}
+#more summary::-webkit-details-marker{display:none}
+#extras{gap:8px;padding:12px;border:1px solid #333;border-radius:16px}
+#extras label{margin:0;padding:6px 14px;border:1px solid #3a3a3e;border-radius:99px;font-size:.85rem;cursor:pointer}
+#extras input{display:none}
+#extras label:has(input:checked){background:#fff;color:#111;border-color:#fff}
+.quiet{background:none!important;border:0!important;color:#a3a3a9!important;font-size:.85rem!important;text-decoration:underline;padding:6px 8px!important;margin:6px 0 0!important}
+</style>
+<script>
+(() => {
+  const extras = document.getElementById("extras");
+  const more = document.createElement("details");
+  more.id = "more";
+  const title = document.createElement("summary");
+  extras.before(more);
+  more.append(title, extras);
+
+  const count = () => {
+    const n = extras.querySelectorAll("input:checked").length;
+    title.textContent = n ? `+ Extras (${n} picked)` : "+ Add extras";
+  };
+  extras.addEventListener("change", count);
+  document.addEventListener("click", () => setTimeout(count));
+  count();
+
+  const out = document.getElementById("out");
+  const sample = out.previousElementSibling;
+  const example = document.getElementById("example");
+  example.classList.add("quiet");
+  sample.classList.add("quiet");
+  sample.textContent = "See an example result";
+  example.textContent = "Fill in an example";
+  const links = document.createElement("div");
+  links.style.textAlign = "center";
+  out.before(links);
+  links.append(example, sample);
+})();
+</script>
 </body>
 </html>
