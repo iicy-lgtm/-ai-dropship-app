@@ -257,5 +257,61 @@ fetch("https://open.er-api.com/v6/latest/USD").then(r => r.json()).then(d => { r
   menu.value = "English";
 })();
 </script>
+<style>
+@media(max-width:760px){
+  aside h2{margin:4px 0}
+  aside #badge{margin-top:4px!important}
+  #modes button{flex:1 1 45%}
+  #go{flex-basis:100%}
+  input,select,textarea{font-size:16px}
+}
+#go:disabled::before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;border:2px solid #111;border-top-color:transparent;border-radius:50%;vertical-align:-2px;animation:spin .8s linear infinite}
+#ai:has(#go:disabled) #out::after{content:"Writing your kit…";display:block;margin-top:12px;padding:30px;text-align:center;border-radius:14px;background:#2c2c30;animation:pulse 1s infinite alternate}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{to{opacity:.4}}
+</style>
+<script>
+(() => {
+  document.querySelector("aside h2").innerHTML = `<svg width="28" height="28" viewBox="0 0 32 32" style="vertical-align:-6px"><rect width="32" height="32" rx="8" fill="#fff"/><path d="M18 4 8 18h7l-2 10 11-15h-7z" fill="#111"/></svg> DropAI Studio`;
+
+  const out = document.getElementById("out");
+  const sample = document.createElement("button");
+  sample.textContent = "See an example result";
+  sample.style.marginTop = "10px";
+  sample.onclick = () => {
+    out.innerHTML = `<div class="card">EXAMPLE
+
+1. TITLE
+Hands-Free Neck Fan
+
+2. WHY YOU'LL LIKE IT
+No blades. USB rechargeable. 3 speeds.
+
+3. TIKTOK HOOK
+"Still holding your fan?"</div>`;
+  };
+  out.before(sample);
+
+  new MutationObserver(() => {
+    const card = out.firstElementChild;
+    if (!card || !card.textContent.startsWith("Couldn't generate")) return;
+    const t = card.textContent.toLowerCase();
+    let why = "Something went wrong. Please try again.";
+    if (t.includes("high demand")) why = "The AI is busy. Wait 1 minute and try again.";
+    else if (t.includes("quota")) why = "The AI limit is reached. Please try again later.";
+    else if (t.includes("fetch") || !navigator.onLine) why = "Check your internet, then try again.";
+    card.textContent = why + " No free try was used.";
+  }).observe(out, { childList: true });
+
+  const faq = document.createElement("details");
+  faq.style.marginTop = "12px";
+  faq.innerHTML = `<summary>Common questions</summary><div class="muted">
+    <p><b>Is it free?</b> You get 3 free tries. Pro is unlimited.</p>
+    <p><b>How do I pay?</b> Press Unlock Pro and follow the steps.</p>
+    <p><b>I changed phones.</b> Type your key again.</p>
+    <p><b>Can I trust the text?</b> Check every claim before you post it.</p></div>`;
+  document.querySelector("main").append(faq);
+})();
+</script>
 </body>
 </html>
