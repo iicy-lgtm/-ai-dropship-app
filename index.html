@@ -486,5 +486,97 @@ No blades. USB rechargeable. 3 speeds.
       ["Customer emails and comment replies", "7-day content plan", "5 ad headlines", "Answers to buyer doubts", "Ultra: 30-day content plan", "Ultra: 3-email sequence", "Ultra: influencer message", "Ultra: YouTube Shorts script"]);
 })();
 </script>
+<style>
+aside{gap:2px}
+aside>button{display:flex;align-items:center;gap:12px;text-align:left;background:none;border-color:transparent}
+aside #badge,aside #proBtn{display:none!important}
+#account{margin-top:auto;position:relative;border-top:1px solid #353538;padding-top:10px}
+#account>button{width:100%;text-align:left;background:none;border:0}
+#menu{position:absolute;bottom:100%;left:0;right:0;background:#2f2f31;border:1px solid #444;border-radius:16px;padding:6px;z-index:5}
+#menu button{display:block;width:100%;text-align:left;background:none;border:0}
+#menu button:hover,aside>button:hover{background:#38383c}
+</style>
+<script>
+(() => {
+  const q = id => document.getElementById(id);
+  const side = document.querySelector("aside");
+  const icon = d => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="${d}"/></svg>`;
+  const make = (tag, html, action) => {
+    const e = document.createElement(tag);
+    e.innerHTML = html;
+    if (action) e.onclick = action;
+    return e;
+  };
+
+  q("tabAi").innerHTML = icon("M4 20l4-1 11-11-3-3L5 16z") + "Generator";
+  q("tabCalc").innerHTML = icon("M5 3h14v18H5zM8 7h8M8 12h2M14 12h2M8 17h2M14 17h2") + "Profit calculator";
+  q("helpBtn").innerHTML = icon("M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2M12 18h.01") + "How it works";
+
+  const library = q("past").parentElement;
+  library.querySelector("summary").textContent = "Your library";
+  const search = make("input", "");
+  search.placeholder = "Search your results";
+  search.oninput = () => [...q("past").children].forEach(b => b.hidden = !b.textContent.toLowerCase().includes(search.value.toLowerCase()));
+  q("past").before(search);
+  const openLibrary = () => { q("tabAi").click(); library.open = true; library.scrollIntoView(); };
+
+  q("tabAi").before(
+    make("button", icon("M12 5v14M5 12h14") + "New", () => {
+      q("tabAi").click();
+      ["product", "facts", "audience"].forEach(id => q(id).value = "");
+      q("out").replaceChildren();
+      q("tools").classList.add("hide");
+      q("product").focus();
+    }),
+    make("button", icon("M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M20 20l-4-4") + "Search", () => { openLibrary(); search.focus(); }),
+    make("button", icon("M5 4v16M10 4v16M15 5l4 15") + "Your library", openLibrary)
+  );
+
+  const upgrade = () => {
+    const page = make("div", "");
+    page.id = "land";
+    const card = (name, price, go, list) => `<div><h2>${name}</h2><b style="font-size:2rem">${price}</b>
+      <button class="white" data-go="${go}">${go === "back" ? "Keep using Free" : "Get " + name}</button>
+      <ul>${list.map(x => `<li>${x}</li>`).join("")}</ul></div>`;
+    page.innerHTML = `<nav><button data-go="back">← Back</button></nav><h1 style="font-size:2.6rem;margin:10px 0 30px">Upgrade your plan</h1>
+      <div class="cards">${card("Free", "$0", "back", ["3 free tries", "All 4 tools", "Profit calculator"])
+      + card("Pro", "$20 / month", "0", ["Unlimited generations", "Many languages", "Facebook and WhatsApp text", "Photo ideas and Instagram captions"])
+      + card("Max", "$100 / month", "1", ["Everything in Pro", "Customer emails and replies", "7-day content plan", "Ad headlines and buyer doubts"])
+      + card("Ultra", "$200 / month", "2", ["Everything in Max", "30-day content plan", "3-email sequence", "Influencer message and Shorts script"])}</div>`;
+    page.onclick = e => {
+      const go = e.target.dataset.go;
+      if (go === undefined) return;
+      page.remove();
+      if (go === "back") return;
+      q("plans").children[go].click();
+      q("pay").showModal();
+    };
+    document.body.append(page);
+  };
+
+  const menu = make("div", "");
+  menu.id = "menu";
+  menu.hidden = true;
+  const item = (path, label, action) => menu.append(make("button", icon(path) + " " + label, () => { menu.hidden = true; action(); }));
+  item("M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18", "Language", () => { q("tabAi").click(); q("lang").focus(); });
+  item("M9 9a3 3 0 1 1 4 3v2M12 18h.01", "Help", () => q("help").showModal());
+  item("M12 19V5M6 11l6-6 6 6", "Upgrade plan", upgrade);
+  item("M9 4H5v16h4M15 8l4 4-4 4M19 12H9", "Remove my key", () => {
+    if (!confirm("Remove your key from this browser?")) return;
+    localStorage.removeItem("dropai_key");
+    localStorage.removeItem("dropai_pro");
+    location.reload();
+  });
+
+  const account = make("div", "");
+  account.id = "account";
+  const me = make("button", "", () => menu.hidden = !menu.hidden);
+  const label = () => me.textContent = "👤 You · " + q("badge").textContent;
+  new MutationObserver(label).observe(q("badge"), { childList: true });
+  label();
+  account.append(menu, me);
+  side.append(account);
+})();
+</script>
 </body>
 </html>
