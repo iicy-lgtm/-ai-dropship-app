@@ -1,391 +1,249 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DropAI Studio — AI Ecommerce & Ad Engine</title>
-  <style>
-.modal h2,.pay-box div,.num-text,.stat-val,.badge{color:#fff!important}
-.pay-box{background:#222224!important;border-color:#3a3a3e!important}
-    .pro-btn,button.primary,.copy-btn,.modal button{background:#fff!important;color:#111!important}
-.mode-btn.selected{border-color:#fff!important}
-input:focus,textarea:focus{border-color:#fff!important}
-.modes{display:flex!important;flex-wrap:wrap;justify-content:center}
-.mode-btn{font-size:0!important;padding:8px 14px!important;border-radius:99px!important}
-.mode-title{font-size:13px;margin:0!important}
-    .pro-btn,button.primary,.copy-btn,.modal button[onclick="activateKey()"]{background:#ededee!important;color:#1b1b1d!important}
-.mode-btn.selected{border-color:#ededee}
-input:focus,textarea:focus{border-color:#8a8a90}
-   #aiTab{display:flex;flex-direction:column}
-#aiTab>label{display:none}
-#productInput{order:1}
-#audienceInput{order:2;margin-top:8px}
-#genBtn{order:3}
-.modes{order:4;display:flex;flex-wrap:wrap;justify-content:center;margin-top:16px}
-.mode-btn{font-size:0;padding:8px 14px;border-radius:99px}
-.mode-title{font-size:.83rem;margin:0}
-
-#outputWrap{order:5}
-   *{box-sizing:border-box;font-family:Inter,"Segoe UI",system-ui,sans-serif}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DropAI Studio</title>
+<meta property="og:title" content="DropAI Studio: product kits and ad scripts">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='28'>⚡</text></svg>">
+<style>
+*{box-sizing:border-box;font-family:Inter,"Segoe UI",system-ui,sans-serif}
 :root{color-scheme:dark}
-body{margin:0;padding:0 24px 60px 264px;background:#1b1b1d;color:#ededee;line-height:1.5}
-.container{max-width:760px;margin:auto}
-header{position:fixed;left:0;top:0;bottom:0;width:240px;display:flex;flex-direction:column;padding:20px 12px;background:#222224;border-right:1px solid #353538}
-h1{font-size:1.25rem;margin:0 8px}
-.header-actions{margin-top:auto;display:flex;flex-direction:column;gap:10px}
-.badge{text-align:center;font-size:.8rem;color:#b5b5ba;border-top:1px solid #353538;padding-top:12px}
-.tabs{position:fixed;left:12px;top:72px;width:216px;display:flex;flex-direction:column;gap:4px}
-button{cursor:pointer}
-button:hover{filter:brightness(1.2)}
-button:disabled{opacity:.5}
-.tab{text-align:left;background:transparent;border:0;border-radius:8px;padding:10px 12px;color:#c6c6ca;font-size:.92rem}
-.tab.active{background:#333337;color:#fff}
-.card{padding-top:56px}
-#aiTab::before,#calcTab::before{display:block;text-align:center;font-size:clamp(1.6rem,4vw,2.2rem);margin-bottom:32px}
-#aiTab::before{content:"What are we selling today?"}
-#calcTab::before{content:"Will it make money?"}
-label{display:block;color:#a3a3a9;font-size:.85rem;margin:18px 0 6px}
-.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.mode-btn{border:1px solid #3a3a3e;border-radius:12px;padding:13px;font-size:.83rem;color:#a3a3a9;cursor:pointer}
-.mode-btn.selected{background:#2c2c30;border-color:#8b8cff}
-.mode-title{display:block;color:#fff;font-weight:600}
-input,textarea{width:100%;background:#28282b;border:1px solid #3a3a3e;border-radius:14px;color:#fff;padding:13px 15px;font-size:.95rem}
-input:focus,textarea:focus{outline:0;border-color:#8b8cff}
-.pro-btn,button.primary,.copy-btn,.modal button[onclick="activateKey()"]{background:#fff!important;color:#000!important;border:0;border-radius:10px;font-weight:600}
-.pro-btn{padding:10px}
-.copy-btn{padding:6px 12px}
-button.primary{width:100%;margin-top:18px;padding:13px;font-size:1rem}
-.output-wrap{margin-top:24px;border:1px solid #3a3a3e;border-radius:14px;overflow:hidden}
-.output-bar{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;background:#28282b;color:#a3a3a9}
-.output{padding:18px;white-space:pre-wrap;overflow-wrap:anywhere}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.stat-box{background:#28282b;border-radius:14px;padding:18px;margin-top:18px}
-.stat-val{font-size:2rem;font-weight:700;color:#5fe0ad}
-.modal-bg{position:fixed;inset:0;z-index:50;background:#000b;display:flex;padding:16px;overflow-y:auto}
-.modal{margin:auto;width:100%;max-width:480px;background:#222224;border:1px solid #3a3a3e;border-radius:16px;padding:24px}
-.pay-box{border:1px solid #3a3a3e;border-radius:12px;padding:14px;margin:14px 0;font-size:.9rem}
-.pay-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;background:#1b1b1d;border-radius:10px;padding:11px;margin:8px 0}
-.num-text{font-weight:700;color:#5fe0ad}
-.hidden{display:none!important}
-@media(max-width:760px){body{padding:0 14px 40px}header,.tabs{position:static;width:auto}header{margin:0 -14px 12px}.header-actions{margin-top:12px}.tabs{flex-direction:row}.card{padding-top:24px}.modes,.grid{grid-template-columns:1fr}}
+body{margin:0;background:#1b1b1d;color:#ededee;line-height:1.5;padding:0 16px 40px 256px}
+aside{position:fixed;inset:0 auto 0 0;width:240px;background:#222224;border-right:1px solid #353538;padding:16px;display:flex;flex-direction:column;gap:8px}
+main{max-width:720px;margin:auto}
+h1{font-size:2rem;text-align:center;margin:48px 0 24px}
+button,.btn,input,textarea,select{font:inherit;color:#fff;background:#28282b;border:1px solid #3a3a3e;border-radius:12px;padding:10px 14px}
+button,.btn{cursor:pointer;text-decoration:none}
+input,textarea,select{width:100%;margin-top:8px}
+.white{background:#fff;color:#111;font-weight:600}
+button:disabled{opacity:.6}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.row>select{flex:1;width:auto}
+.on{border-color:#fff;background:#38383c}
+.card{border:1px solid #3a3a3e;border-radius:14px;padding:16px;margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.big{font-size:2.4rem;font-weight:700}
+progress{width:100%;accent-color:#fff}
+dialog{background:#222224;color:#fff;border:1px solid #3a3a3e;border-radius:16px;width:min(460px,94vw);padding:22px}
+dialog::backdrop{background:#000b}
+.muted,summary{color:#a3a3a9;font-size:.85rem}
+.hide{display:none!important}
+@media(max-width:760px){body{padding:0 14px 40px}aside{position:static;width:auto;margin:0 -14px}.grid{grid-template-columns:1fr}h1{margin-top:24px;font-size:1.5rem}}
 </style>
 </head>
-  <body>
-  <div class="container">
-    <header>
-      <h1>⚡ DropAI Studio</h1>
-      <div class="header-actions">
-        <span class="badge" id="creditsBadge">3 Free Credits Left</span>
-        <button class="pro-btn" id="upgradeBtn" onclick="openModal()">Unlock Unlimited Pro</button>
-      </div>
-    </header>
-
-    <div class="tabs">
-      <button class="tab active" onclick="switchTab('ai', this)">AI Store &amp; Ad Generator</button>
-      <button class="tab" onclick="switchTab('calc', this)">Profit &amp; Goal Calculator</button>
-    </div>
-
-    <div id="aiTab" class="card">
-      <label style="margin-top:0;">1. Choose AI Tool Mode</label>
-      <div class="modes">
-        <div class="mode-btn selected" onclick="selectMode('store', this)">
-          <span class="mode-title">🛍️ Full Store Page + Hooks</span>
-          Title, bullets, pitch &amp; 3 hooks
-        </div>
-        <div class="mode-btn" onclick="selectMode('script', this)">
-          <span class="mode-title">🎬 Viral TikTok Ad Script</span>
-          Full 30s scene-by-scene script
-        </div>
-        <div class="mode-btn" onclick="selectMode('winner', this)">
-          <span class="mode-title">🔥 Winning Product Angles</span>
-          Pain points, pricing &amp; upsells
-        </div>
-        <div class="mode-btn" onclick="selectMode('brand', this)">
-          <span class="mode-title">🏷️ Brand Name &amp; Offer</span>
-          5 store names + irresistible offer
-        </div>
-      </div>
-
-      <label>2. Raw Product Name or Niche Idea</label>
-      <textarea id="productInput" rows="3" placeholder="e.g. Portable mini neck fan USB rechargeable 3 speeds bladeless silent cooling"></textarea>
-
-      <label>3. Target Audience / Vibe (Optional)</label>
-      <input id="audienceInput" type="text" placeholder="e.g. Gamers, students, gym goers — fast-paced TikTok style" />
-
-      <button class="primary" id="genBtn" onclick="generateCopy()">Generate With AI</button>
-
-      <div id="outputWrap" class="output-wrap hidden">
-        <div class="output-bar">
-          <span>AI Generated Kit</span>
-          <button class="copy-btn" id="copyBtn" onclick="copyResult()">Copy All</button>
-        </div>
-        <div id="aiOutput" class="output"></div>
-      </div>
-    </div>
-
-    <div id="calcTab" class="card hidden">
-      <div class="grid">
-        <div>
-          <label>Supplier Cost ($ USD)</label>
-          <input id="costInput" type="number" value="8" oninput="calcProfit()" />
-        </div>
-        <div>
-          <label>Your Selling Price ($ USD)</label>
-          <input id="priceInput" type="number" value="29.99" oninput="calcProfit()" />
-        </div>
-        <div>
-          <label>Shipping + Ad Spend per Order ($ USD)</label>
-          <input id="adsInput" type="number" value="9" oninput="calcProfit()" />
-        </div>
-        <div>
-          <label>USD to ZMW Exchange Rate</label>
-          <input id="rateInput" type="number" value="27" oninput="calcProfit()" />
-        </div>
-      </div>
-      <div class="grid">
-        <div class="stat-box">
-          <div style="color:#94a3b8;font-size:0.85rem;">Net Profit per Sale</div>
-          <div class="stat-val" id="profitUsd">$12.99</div>
-          <div style="color:#38bdf8;font-size:0.9rem;margin-top:4px;" id="profitZmw">≈ 350.73 ZMW</div>
-        </div>
-        <div class="stat-box">
-          <div style="color:#94a3b8;font-size:0.85rem;">Profit Margin</div>
-          <div class="stat-val" id="marginPct">43.3%</div>
-          <div style="color:#94a3b8;font-size:0.85rem;margin-top:4px;" id="salesNeeded">578 sales to hit $7,500</div>
-        </div>
-      </div>
-    </div>
+<body>
+<aside>
+  <h2>⚡ DropAI Studio</h2>
+  <button id="tabAi" class="on">Generator</button>
+  <button id="tabCalc">Profit calculator</button>
+  <button id="helpBtn">How it works</button>
+  <span class="muted" id="badge" style="margin-top:auto"></span>
+  <button class="white" id="proBtn">Unlock Pro</button>
+</aside>
+<main>
+<section id="ai">
+  <h1>What are we selling today?</h1>
+  <input id="product" maxlength="140" placeholder="Product name">
+  <textarea id="facts" rows="3" maxlength="400" placeholder="True facts: size, battery, colours, what's in the box"></textarea>
+  <input id="audience" maxlength="100" placeholder="Who is it for? (optional)">
+  <div class="row" id="modes"></div>
+  <div class="row">
+    <select id="tone"><option>Bold</option><option>Funny</option><option>Serious</option></select>
+    <select id="lang"><option>English</option><option>French</option><option>Swahili</option><option>Bemba</option><option>Nyanja</option></select>
   </div>
-
-  <!-- PRO UPGRADE & MANUAL MOBILE MONEY PAYMENT MODAL -->
-  <div id="proModal" class="modal-bg hidden" onclick="if(event.target===this)closeModal()">
-    <div class="modal">
-      <h2 style="margin-top:0;color:#38bdf8;">⚡ Upgrade to DropAI Pro</h2>
-      <p style="color:#cbd5e1;font-size:0.9rem;line-height:1.5;margin-bottom:8px;">
-        Get <strong>unlimited AI generations</strong> across all 4 ecommerce tools — <strong>$29/month</strong> or <strong>$348/year</strong>.
-      </p>
-
-       <div class="pay-box">
-        <div style="font-weight:700;color:#a7f3d0;font-size:0.9rem;">🌍 Pay From Anywhere in the World ($29/mo or $348/yr):</div>
-        <div style="font-size:0.82rem;color:#d1fae5;margin:6px 0;line-height:1.45;">
-          • <strong>International (USA, UK, EU, Global):</strong> Send <strong>$29 USD</strong> (or any currency) via <strong>Remitly</strong> or <strong>WorldRemit</strong> to Mobile Money (Zambia) using the details below.<br/>
-          • <strong>Zambia (Local):</strong> Send <strong>the kwacha equal of $29</strong> directly via <strong>Airtel Money</strong> or <strong>MTN MoMo</strong>.
-        </div>
-        <div class="pay-row">
-          <span class="num-text" id="momoNumber">+260 978750350</span>
-          <button class="copy-btn" id="copyNumBtn" onclick="copyNumber()">Copy Number</button>
-        </div>
-        <div style="font-size:0.82rem;color:#d1fae5;margin-bottom:6px;">
-          Country: <strong>Zambia (+260)</strong> • Network: <strong>Airtel Money</strong> • Name: <strong>Solomon Simutowe</strong>
-        </div>
-        <div style="font-size:0.82rem;color:#ecfdf5;line-height:1.45;">
-          <strong>Instant Key Delivery:</strong> DM your payment screenshot to <strong>@i_own_goaltracker_btw</strong> on TikTok or email <strong>iicy64063@gmail.com</strong> to receive your unique <code>DROPAI-XXXX</code> unlock code right away.
-        </div>
-      </div>
-
-      <label>Already received your key? Paste it below to unlock:</label>
-      <div style="display:flex;gap:8px;margin-top:6px;">
-        <input id="licenseInput" type="text" placeholder="e.g. DROPAI-4819" />
-        <button onclick="activateKey()" style="background:#38bdf8;color:#082f49;border:none;padding:0 16px;border-radius:10px;font-weight:700;cursor:pointer;">Unlock</button>
-      </div>
-      <button onclick="closeModal()" style="background:none;border:none;color:#94a3b8;margin-top:14px;cursor:pointer;width:100%;">Close</button>
-    </div>
+  <div class="row" id="extras">
+    <label><input type="checkbox" value="a Facebook ad" style="width:auto"> Facebook ad</label>
+    <label><input type="checkbox" value="a WhatsApp status" style="width:auto"> WhatsApp status</label>
+    <label><input type="checkbox" value="product photo ideas" style="width:auto"> Photo ideas</label>
   </div>
+  <div class="row">
+    <button class="white" id="go" style="flex:1">Generate with AI</button>
+    <button id="example">Try an example</button>
+  </div>
+  <div id="out"></div>
+  <div class="row hide" id="tools">
+    <button id="copyAll">Copy all</button><button id="again">Try again</button>
+    <button id="shorter">Make it shorter</button><button id="save">Download</button>
+  </div>
+  <details style="margin-top:20px"><summary>Past results</summary><div id="past"></div></details>
+</section>
+<section id="calc" class="hide">
+  <h1>Will it make money?</h1>
+  <div class="grid">
+    <label>Supplier cost ($)<input type="number" id="cost" value="8"></label>
+    <label>Selling price ($)<input type="number" id="price" value="29.99"></label>
+    <label>Shipping + ads ($)<input type="number" id="ads" value="9"></label>
+    <label>Payment fee (%)<input type="number" id="fee" value="0"></label>
+    <label>Orders refunded (%)<input type="number" id="refund" value="0"></label>
+    <label>Your goal ($)<input type="number" id="goal" value="7500"></label>
+    <label>Sales so far<input type="number" id="sold" value="0"></label>
+    <label>Your currency<select id="cur"><option>ZMW</option><option>USD</option><option>ZAR</option><option>NGN</option><option>KES</option><option>GHS</option><option>GBP</option><option>EUR</option></select></label>
+  </div>
+  <div class="card"><div class="big" id="profit"></div><div id="summary"></div><progress id="bar" max="100" value="0"></progress></div>
+  <p class="muted">Estimates only. <a style="color:inherit" href="https://www.exchangerate-api.com">Rates By Exchange Rate API</a></p>
+</section>
+<details style="margin-top:32px"><summary>Questions, terms, refunds and privacy</summary>
+  <p class="muted">Keys arrive after we confirm your payment, usually within 24 hours. If your key doesn't work, message us and we will fix it or refund you. Don't share your key. AI can make mistakes, so check every claim. What you type is sent to Google's AI. Your key and results are saved in this browser.</p>
+</details>
+</main>
 
-  <script>
-    // 500 UNIQUE LICENSE CODES (CROSS THEM OFF YOUR STICKY NOTES AS YOU SELL THEM)
-    const VALID_KEYS = new Set([
-      "DROPAI-1042","DROPAI-1089","DROPAI-1124","DROPAI-1157","DROPAI-1193","DROPAI-1208","DROPAI-1246","DROPAI-1271","DROPAI-1305","DROPAI-1349",
-      "DROPAI-1382","DROPAI-1416","DROPAI-1450","DROPAI-1488","DROPAI-1512","DROPAI-1547","DROPAI-1583","DROPAI-1619","DROPAI-1654","DROPAI-1690",
-      "DROPAI-1723","DROPAI-1758","DROPAI-1794","DROPAI-1826","DROPAI-1861","DROPAI-1895","DROPAI-1930","DROPAI-1967","DROPAI-2011","DROPAI-2048",
-      "DROPAI-2083","DROPAI-2119","DROPAI-2154","DROPAI-2190","DROPAI-2225","DROPAI-2261","DROPAI-2297","DROPAI-2334","DROPAI-2370","DROPAI-2406",
-      "DROPAI-2441","DROPAI-2478","DROPAI-2513","DROPAI-2549","DROPAI-2585","DROPAI-2620","DROPAI-2656","DROPAI-2692","DROPAI-2728","DROPAI-2764",
-      "DROPAI-2801","DROPAI-2837","DROPAI-2873","DROPAI-2909","DROPAI-2945","DROPAI-2981","DROPAI-3017","DROPAI-3053","DROPAI-3089","DROPAI-3125",
-      "DROPAI-3161","DROPAI-3197","DROPAI-3233","DROPAI-3269","DROPAI-3305","DROPAI-3341","DROPAI-3377","DROPAI-3413","DROPAI-3449","DROPAI-3485",
-      "DROPAI-3521","DROPAI-3557","DROPAI-3593","DROPAI-3629","DROPAI-3665","DROPAI-3701","DROPAI-3737","DROPAI-3773","DROPAI-3809","DROPAI-3845",
-      "DROPAI-3881","DROPAI-3917","DROPAI-3953","DROPAI-3989","DROPAI-4025","DROPAI-4061","DROPAI-4097","DROPAI-4133","DROPAI-4169","DROPAI-4205",
-      "DROPAI-4241","DROPAI-4277","DROPAI-4313","DROPAI-4349","DROPAI-4385","DROPAI-4421","DROPAI-4457","DROPAI-4493","DROPAI-4529","DROPAI-4565",
-      "DROPAI-4601","DROPAI-4637","DROPAI-4673","DROPAI-4709","DROPAI-4745","DROPAI-4781","DROPAI-4817","DROPAI-4853","DROPAI-4889","DROPAI-4925",
-      "DROPAI-4961","DROPAI-4997","DROPAI-5033","DROPAI-5069","DROPAI-5105","DROPAI-5141","DROPAI-5177","DROPAI-5213","DROPAI-5249","DROPAI-5285",
-      "DROPAI-5321","DROPAI-5357","DROPAI-5393","DROPAI-5429","DROPAI-5465","DROPAI-5501","DROPAI-5537","DROPAI-5573","DROPAI-5609","DROPAI-5645",
-      "DROPAI-5681","DROPAI-5717","DROPAI-5753","DROPAI-5789","DROPAI-5825","DROPAI-5861","DROPAI-5897","DROPAI-5933","DROPAI-5969","DROPAI-6005",
-      "DROPAI-6041","DROPAI-6077","DROPAI-6113","DROPAI-6149","DROPAI-6185","DROPAI-6221","DROPAI-6257","DROPAI-6293","DROPAI-6329","DROPAI-6365",
-      "DROPAI-6401","DROPAI-6437","DROPAI-6473","DROPAI-6509","DROPAI-6545","DROPAI-6581","DROPAI-6617","DROPAI-6653","DROPAI-6689","DROPAI-6725",
-      "DROPAI-6761","DROPAI-6797","DROPAI-6833","DROPAI-6869","DROPAI-6905","DROPAI-6941","DROPAI-6977","DROPAI-7013","DROPAI-7049","DROPAI-7085",
-      "DROPAI-7121","DROPAI-7157","DROPAI-7193","DROPAI-7229","DROPAI-7265","DROPAI-7301","DROPAI-7337","DROPAI-7373","DROPAI-7409","DROPAI-7445",
-      "DROPAI-7481","DROPAI-7517","DROPAI-7553","DROPAI-7589","DROPAI-7625","DROPAI-7661","DROPAI-7697","DROPAI-7733","DROPAI-7769","DROPAI-7805",
-      "DROPAI-7841","DROPAI-7877","DROPAI-7913","DROPAI-7949","DROPAI-7985","DROPAI-8021","DROPAI-8057","DROPAI-8093","DROPAI-8129","DROPAI-8165",
-      "DROPAI-8201","DROPAI-8237","DROPAI-8273","DROPAI-8309","DROPAI-8345","DROPAI-8381","DROPAI-8417","DROPAI-8453","DROPAI-8489","DROPAI-8525",
-      "DROPAI-8561","DROPAI-8597","DROPAI-8633","DROPAI-8669","DROPAI-8705","DROPAI-8741","DROPAI-8777","DROPAI-8813","DROPAI-8849","DROPAI-8885",
-      "DROPAI-8921","DROPAI-8957","DROPAI-8993","DROPAI-9029","DROPAI-9065","DROPAI-9101","DROPAI-9137","DROPAI-9173","DROPAI-9209","DROPAI-9245",
-      "DROPAI-9281","DROPAI-9317","DROPAI-9353","DROPAI-9389","DROPAI-9425","DROPAI-9461","DROPAI-9497","DROPAI-9533","DROPAI-9569","DROPAI-9605",
-      "DROPAI-9641","DROPAI-9677","DROPAI-9713","DROPAI-9749","DROPAI-9785","DROPAI-9821","DROPAI-9857","DROPAI-9893","DROPAI-9929","DROPAI-9965",
-      "DROPAI-A104","DROPAI-A148","DROPAI-A192","DROPAI-A236","DROPAI-A280","DROPAI-A324","DROPAI-A368","DROPAI-A412","DROPAI-A456","DROPAI-A500",
-      "DROPAI-A544","DROPAI-A588","DROPAI-A632","DROPAI-A676","DROPAI-A720","DROPAI-A764","DROPAI-A808","DROPAI-A852","DROPAI-A896","DROPAI-A940",
-      "DROPAI-B115","DROPAI-B159","DROPAI-B203","DROPAI-B247","DROPAI-B291","DROPAI-B335","DROPAI-B379","DROPAI-B423","DROPAI-B467","DROPAI-B511",
-      "DROPAI-B555","DROPAI-B599","DROPAI-B643","DROPAI-B687","DROPAI-B731","DROPAI-B775","DROPAI-B819","DROPAI-B863","DROPAI-B907","DROPAI-B951",
-      "DROPAI-C126","DROPAI-C170","DROPAI-C214","DROPAI-C258","DROPAI-C302","DROPAI-C346","DROPAI-C390","DROPAI-C434","DROPAI-C478","DROPAI-C522",
-      "DROPAI-C566","DROPAI-C610","DROPAI-C654","DROPAI-C698","DROPAI-C742","DROPAI-C786","DROPAI-C830","DROPAI-C874","DROPAI-C918","DROPAI-C962",
-      "DROPAI-D137","DROPAI-D181","DROPAI-D225","DROPAI-D269","DROPAI-D313","DROPAI-D357","DROPAI-D401","DROPAI-D445","DROPAI-D489","DROPAI-D533",
-      "DROPAI-D577","DROPAI-D621","DROPAI-D665","DROPAI-D709","DROPAI-D753","DROPAI-D797","DROPAI-D841","DROPAI-D885","DROPAI-D929","DROPAI-D973",
-      "DROPAI-E148","DROPAI-E192","DROPAI-E236","DROPAI-E280","DROPAI-E324","DROPAI-E368","DROPAI-E412","DROPAI-E456","DROPAI-E500","DROPAI-E544",
-      "DROPAI-E588","DROPAI-E632","DROPAI-E676","DROPAI-E720","DROPAI-E764","DROPAI-E808","DROPAI-E852","DROPAI-E896","DROPAI-E940","DROPAI-E984",
-      "DROPAI-F159","DROPAI-F203","DROPAI-F247","DROPAI-F291","DROPAI-F335","DROPAI-F379","DROPAI-F423","DROPAI-F467","DROPAI-F511","DROPAI-F555",
-      "DROPAI-F599","DROPAI-F643","DROPAI-F687","DROPAI-F731","DROPAI-F775","DROPAI-F819","DROPAI-F863","DROPAI-F907","DROPAI-F951","DROPAI-F995",
-      "DROPAI-G160","DROPAI-G204","DROPAI-G248","DROPAI-G292","DROPAI-G336","DROPAI-G380","DROPAI-G424","DROPAI-G468","DROPAI-G512","DROPAI-G556",
-      "DROPAI-G600","DROPAI-G644","DROPAI-G688","DROPAI-G732","DROPAI-G776","DROPAI-G820","DROPAI-G864","DROPAI-G908","DROPAI-G952","DROPAI-G996",
-      "DROPAI-H171","DROPAI-H215","DROPAI-H259","DROPAI-H303","DROPAI-H347","DROPAI-H391","DROPAI-H435","DROPAI-H479","DROPAI-H523","DROPAI-H567",
-      "DROPAI-H611","DROPAI-H655","DROPAI-H699","DROPAI-H743","DROPAI-H787","DROPAI-H831","DROPAI-H875","DROPAI-H919","DROPAI-H963","DROPAI-J107",
-      "DROPAI-J151","DROPAI-J195","DROPAI-J239","DROPAI-J283","DROPAI-J327","DROPAI-J371","DROPAI-J415","DROPAI-J459","DROPAI-J503","DROPAI-J547",
-      "DROPAI-J591","DROPAI-J635","DROPAI-J679","DROPAI-J723","DROPAI-J767","DROPAI-J811","DROPAI-J855","DROPAI-J899","DROPAI-J943","DROPAI-J987",
-      "DROPAI-K118","DROPAI-K162","DROPAI-K206","DROPAI-K250","DROPAI-K294","DROPAI-K338","DROPAI-K382","DROPAI-K426","DROPAI-K470","DROPAI-K514",
-      "DROPAI-K558","DROPAI-K602","DROPAI-K646","DROPAI-K690","DROPAI-K734","DROPAI-K778","DROPAI-K822","DROPAI-K866","DROPAI-K910","DROPAI-K954",
-      "DROPAI-M129","DROPAI-M173","DROPAI-M217","DROPAI-M261","DROPAI-M305","DROPAI-M349","DROPAI-M393","DROPAI-M437","DROPAI-M481","DROPAI-M525",
-      "DROPAI-M569","DROPAI-M613","DROPAI-M657","DROPAI-M701","DROPAI-M745","DROPAI-M789","DROPAI-M833","DROPAI-M877","DROPAI-M921","DROPAI-M965",
-      "DROPAI-N130","DROPAI-N174","DROPAI-N218","DROPAI-N262","DROPAI-N306","DROPAI-N350","DROPAI-N394","DROPAI-N438","DROPAI-N482","DROPAI-N526",
-      "DROPAI-N570","DROPAI-N614","DROPAI-N658","DROPAI-N702","DROPAI-N746","DROPAI-N790","DROPAI-N834","DROPAI-N878","DROPAI-N922","DROPAI-N966",
-      "DROPAI-P141","DROPAI-P185","DROPAI-P229","DROPAI-P273","DROPAI-P317","DROPAI-P361","DROPAI-P405","DROPAI-P449","DROPAI-P493","DROPAI-P537",
-      "DROPAI-P581","DROPAI-P625","DROPAI-P669","DROPAI-P713","DROPAI-P757","DROPAI-P801","DROPAI-P845","DROPAI-P889","DROPAI-P933","DROPAI-P977"
-    ]);
+<dialog id="help">
+  <h3>How it works</h3>
+  <p>1. Type your product and true facts.<br>2. Pick a tool and press Generate.<br>3. Check the text, then copy it.</p>
+  <p class="muted">You get 3 free tries.</p>
+  <form method="dialog"><button class="white">Start</button></form>
+</dialog>
+<dialog id="pay">
+  <h3>DropAI Pro</h3>
+  <div class="row" id="plans"></div>
+  <p id="how"></p>
+  <div class="card">Airtel Money: <b>+260 978750350</b>
+Name: Solomon Simutowe</div>
+  <div class="row"><button id="copyNum">Copy number</button><a class="btn" href="https://wa.me/260978750350" target="_blank">WhatsApp</a></div>
+  <p class="muted">Send your transaction ID on TikTok @i_own_goaltracker_btw, or email iicy64063@gmail.com.</p>
+  <input id="key" placeholder="Paste your key">
+  <div class="row"><button class="white" id="unlock">Unlock</button><button id="close">Close</button></div>
+</dialog>
 
-    let selectedMode = "store";
-    let isPro = localStorage.getItem("dropai_pro") === "true";
-    let credits = parseInt(localStorage.getItem("dropai_credits") || "3");
-    updateBadge();
-    calcProfit();
-
-    function updateBadge() {
-      if (isPro) {
-        document.getElementById("creditsBadge").textContent = "PRO UNLIMITED ⚡";
-        document.getElementById("upgradeBtn").classList.add("hidden");
-      } else {
-        document.getElementById("creditsBadge").textContent = credits > 0 ? `${credits} Free Credits Left` : "0 Free Credits Left";
-      }
-    }
-
-    function selectMode(mode, el) {
-      selectedMode = mode;
-      document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("selected"));
-      el.classList.add("selected");
-    }
-
-    function switchTab(tab, el) {
-      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-      el.classList.add("active");
-      document.getElementById("aiTab").classList.toggle("hidden", tab !== "ai");
-      document.getElementById("calcTab").classList.toggle("hidden", tab !== "calc");
-    }
-
-    function openModal() { document.getElementById("proModal").classList.remove("hidden"); }
-    function closeModal() { document.getElementById("proModal").classList.add("hidden"); }
-
-    function copyNumber() {
-      const num = document.getElementById("momoNumber").textContent.trim();
-      navigator.clipboard.writeText(num);
-      const btn = document.getElementById("copyNumBtn");
-      btn.textContent = "Copied!";
-      setTimeout(() => (btn.textContent = "Copy Number"), 1500);
-    }
-
-    function activateKey() {
-      const code = document.getElementById("licenseInput").value.trim().toUpperCase();
-      if (VALID_KEYS.has(code)) {
-        isPro = true;
-        localStorage.setItem("dropai_pro", "true");
-        updateBadge();
-        closeModal();
-        alert("Pro Unlocked! You now have unlimited AI generations.");
-      } else {
-        alert("Invalid license key. Check your code and try again.");
-      }
-    }
-
-    async function generateCopy() {
-      if (!isPro && credits <= 0) {
-        openModal();
-        return;
-      }
-      const product = document.getElementById("productInput").value.trim();
-      const audience = document.getElementById("audienceInput").value.trim();
-      if (!product) return alert("Enter a product name or niche idea first!");
-
-      const btn = document.getElementById("genBtn");
-      const wrap = document.getElementById("outputWrap");
-      const out = document.getElementById("aiOutput");
-      btn.disabled = true;
-      btn.textContent = "Generating...";
-      wrap.classList.remove("hidden");
-      out.textContent = "AI is building your kit...";
-
-      try {
-        const res = await fetch("/.netlify/functions/generate", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ product, audience, mode: selectedMode })
-        });
-        const data = await res.json();
-        if (data.error) throw new Error(data.error);
-        out.textContent = data.result;
-        if (!isPro) {
-          credits--;
-          localStorage.setItem("dropai_credits", credits);
-          updateBadge();
-        }
-      } catch (err) {
-        out.textContent = "Error: " + err.message;
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Generate With AI";
-      }
-    }
-
-    function copyResult() {
-      const text = document.getElementById("aiOutput").textContent;
-      navigator.clipboard.writeText(text);
-      const btn = document.getElementById("copyBtn");
-      btn.textContent = "Copied!";
-      setTimeout(() => (btn.textContent = "Copy All"), 1500);
-    }
-
-    function calcProfit() {
-      const cost = parseFloat(document.getElementById("costInput").value) || 0;
-      const price = parseFloat(document.getElementById("priceInput").value) || 0;
-      const ads = parseFloat(document.getElementById("adsInput").value) || 0;
-      const rate = parseFloat(document.getElementById("rateInput").value) || 27;
-      const profit = price - cost - ads;
-      const margin = price > 0 ? ((profit / price) * 100).toFixed(1) : 0;
-      const sales = profit > 0 ? Math.ceil(7500 / profit) : "∞";
-
-      document.getElementById("profitUsd").textContent = `$${profit.toFixed(2)}`;
-      document.getElementById("profitZmw").textContent = `≈ ${(profit * rate).toFixed(2)} ZMW`;
-      document.getElementById("marginPct").textContent = `${margin}%`;
-      document.getElementById("salesNeeded").textContent = `${sales} sales to hit $7,500`;
-    }
-  </script>
 <script>
-(() => {
-  const plans = [["Weekly", 9, "week"], ["Monthly", 29, "month"], ["Yearly", 348, "year"]];
-  const modal = document.querySelector("#proModal .modal");
-  const box = modal.querySelector(".pay-box");
-  modal.querySelector("p").style.display = "none";
-  const row = document.createElement("div");
-  row.style.cssText = "display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0";
-  box.before(row);
+const $ = id => document.getElementById(id);
+const get = k => localStorage.getItem(k), put = (k, v) => localStorage.setItem(k, v);
+const api = body => fetch("/.netlify/functions/generate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(r => r.json());
+let mode = "store", pro = false, credits = parseInt(get("dropai_credits") ?? "3"), result = "", rates = { USD: 1 };
 
-  const buttons = plans.map(([name, price, per]) => {
-    const b = document.createElement("button");
-    b.style.cssText = "border:0;border-radius:10px;padding:12px 4px";
-    b.innerHTML = `${name}<br><b style="font-size:22px">$${price}</b><br><small>per ${per}</small>`;
-    b.onclick = () => {
-      buttons.forEach(x => { x.style.opacity = x === b ? "1" : ".5"; });
-      box.children[0].textContent = `${name} plan: $${price}`;
-      box.children[1].innerHTML = `• Outside Zambia: send <strong>$${price} USD</strong> with <strong>Remitly</strong> or <strong>WorldRemit</strong> to the number below.<br>• In Zambia: send the kwacha equal of <strong>$${price}</strong> by <strong>Airtel Money</strong> or <strong>MTN MoMo</strong>.<br>• In your message, say you paid for the <strong>${name}</strong> plan.`;
-    };
-    row.append(b);
-    return b;
+function badge() {
+  $("badge").textContent = pro ? "Pro unlimited" : Math.max(credits, 0) + " free tries left";
+  $("proBtn").classList.toggle("hide", pro);
+}
+function button(parent, label, action) {
+  const b = document.createElement("button");
+  b.textContent = label;
+  b.onclick = () => action(b);
+  $(parent).append(b);
+  return b;
+}
+const pick = (parent, b) => [...$(parent).children].forEach(x => x.classList.toggle("on", x === b));
+const copy = (text, b) => navigator.clipboard.writeText(text).then(() => { const old = b.textContent; b.textContent = "Copied"; setTimeout(() => b.textContent = old, 1200); });
+
+[["store", "Store page"], ["script", "TikTok script"], ["winner", "Product angles"], ["brand", "Brand and offer"]].forEach(([id, label], i) => {
+  const b = button("modes", label, x => { mode = id; pick("modes", x); });
+  if (!i) b.classList.add("on");
+});
+
+function card(text) {
+  const d = document.createElement("div");
+  d.className = "card";
+  d.textContent = text;
+  $("out").append(d);
+  return d;
+}
+function show(text) {
+  result = text.replace(/\*\*|^#+ /gm, "");
+  $("out").replaceChildren();
+  result.split(/\n(?=\d\. )/).forEach(part => {
+    const d = card(part.trim() + "\n"), b = document.createElement("button");
+    b.textContent = "Copy";
+    b.onclick = () => copy(part.trim(), b);
+    d.append(b);
   });
-  buttons[1].click();
-})();
+  $("tools").classList.remove("hide");
+}
+function past() {
+  $("past").replaceChildren();
+  JSON.parse(get("dropai_history") || "[]").forEach(item => button("past", item.title, () => show(item.text)));
+}
+async function generate(short) {
+  if (!pro && credits <= 0) return $("pay").showModal();
+  const item = $("product").value.trim();
+  if (!item) return $("product").focus();
+  const extras = [...document.querySelectorAll("#extras input:checked")].map(x => x.value).join(", ");
+  const audience = `${$("audience").value || "online shoppers"}. Tone: ${$("tone").value}. Language: ${$("lang").value}.${extras ? " Also add " + extras + "." : ""}${short === true ? " Keep it very short." : ""}`;
+  $("go").disabled = $("again").disabled = $("shorter").disabled = true;
+  $("go").textContent = "Writing…";
+  try {
+    const data = await api({ product: `${item}. Facts: ${$("facts").value}`, audience, mode });
+    if (!data.result) throw new Error(data.error || "No answer");
+    show(data.result);
+    const list = JSON.parse(get("dropai_history") || "[]");
+    list.unshift({ title: item, text: result });
+    put("dropai_history", JSON.stringify(list.slice(0, 5)));
+    past();
+    if (!pro) put("dropai_credits", --credits);
+    badge();
+  } catch (e) {
+    $("out").replaceChildren();
+    card("Couldn't generate. Wait a minute and try again.\n" + e.message);
+  }
+  $("go").disabled = $("again").disabled = $("shorter").disabled = false;
+  $("go").textContent = "Generate with AI";
+}
+
+async function unlock(key, quiet) {
+  try {
+    const data = await api({ check: true, key });
+    if (typeof data.valid !== "boolean") throw new Error();
+    pro = data.valid;
+    if (pro) put("dropai_key", key);
+    put("dropai_pro", pro);
+    badge();
+    if (!quiet) alert(pro ? "Pro unlocked until " + data.expires : "That key is wrong or has expired.");
+    if (pro) $("pay").close();
+  } catch { if (!quiet) alert("Couldn't check the key. Try again."); }
+}
+
+[["Weekly", 9], ["Monthly", 29], ["Yearly", 348]].forEach(([plan, cost], i) => {
+  const b = button("plans", `${plan} $${cost}`, x => {
+    pick("plans", x);
+    $("how").textContent = `${plan} plan: send $${cost} (or the same in kwacha) to the number below. Outside Zambia, use Remitly or WorldRemit.`;
+  });
+  if (i === 1) b.click();
+});
+
+function calc() {
+  const n = id => parseFloat($(id).value) || 0, cur = $("cur").value;
+  const profit = n("price") * (1 - (n("fee") + n("refund")) / 100) - n("cost") - n("ads");
+  const local = usd => rates[cur] && cur !== "USD" ? ` (${Math.round(usd * rates[cur]).toLocaleString()} ${cur})` : "";
+  $("profit").textContent = "$" + profit.toFixed(2);
+  $("summary").textContent = profit > 0
+    ? `profit per sale${local(profit)}. ${Math.ceil(n("goal") / profit)} sales to reach $${n("goal")}${local(n("goal"))}.`
+    : "You lose money or break even. Raise the price or cut costs.";
+  $("bar").value = n("goal") ? Math.max(0, n("sold") * profit / n("goal") * 100) : 0;
+}
+
+const tab = calcOn => {
+  $("ai").classList.toggle("hide", calcOn);
+  $("calc").classList.toggle("hide", !calcOn);
+  $("tabAi").classList.toggle("on", !calcOn);
+  $("tabCalc").classList.toggle("on", calcOn);
+};
+$("tabAi").onclick = () => tab(false);
+$("tabCalc").onclick = () => tab(true);
+$("calc").oninput = calc;
+$("go").onclick = $("again").onclick = generate;
+$("shorter").onclick = () => generate(true);
+$("copyAll").onclick = e => copy(result, e.target);
+$("save").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([result]));
+  a.download = "product-kit.txt";
+  a.click();
+};
+$("example").onclick = () => {
+  $("product").value = "Neck fan";
+  $("facts").value = "No blades, USB rechargeable, 3 speeds";
+  $("audience").value = "Students";
+};
+$("helpBtn").onclick = () => $("help").showModal();
+$("proBtn").onclick = () => $("pay").showModal();
+$("close").onclick = () => $("pay").close();
+$("copyNum").onclick = e => copy("+260978750350", e.target);
+$("unlock").onclick = () => unlock($("key").value.trim().toUpperCase());
+
+badge(); past(); calc();
+if (get("dropai_key")) { pro = get("dropai_pro") === "true"; badge(); unlock(get("dropai_key"), true); }
+if (!get("dropai_seen")) { put("dropai_seen", 1); $("help").showModal(); }
+fetch("https://open.er-api.com/v6/latest/USD").then(r => r.json()).then(d => { rates = d.rates || rates; calc(); }).catch(() => {});
 </script>
-  </body>
+</body>
 </html>
